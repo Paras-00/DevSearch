@@ -3,11 +3,12 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { ShieldCheck, AlertCircle, Loader2 } from 'lucide-react';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { PageShell } from '../components/common/MotionPrimitives';
 
 export default function VerifyEmailPage() {
   const [searchParams] = useSearchParams();
   const [tokenInput, setTokenInput] = useState(searchParams.get('token') || '');
-  const [status, setStatus] = useState('idle'); // idle | verifying | success | error
+  const [status, setStatus] = useState('idle');
   const [message, setMessage] = useState('');
   const { refreshUser } = useAuth();
 
@@ -33,12 +34,12 @@ export default function VerifyEmailPage() {
   }, [searchParams]);
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-8 rounded-3xl shadow-xl space-y-6 text-center">
+    <PageShell className="min-h-[80vh] flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md surface-elevated p-8 rounded-3xl space-y-6 text-center">
         {status === 'verifying' && (
           <div className="space-y-3 py-4">
             <Loader2 className="w-10 h-10 text-brand-500 animate-spin mx-auto" />
-            <p className="text-sm font-medium text-slate-600 dark:text-slate-300">Verifying your email address...</p>
+            <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300">Verifying your email address...</p>
           </div>
         )}
 
@@ -47,8 +48,8 @@ export default function VerifyEmailPage() {
             <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto border border-emerald-500/20">
               <ShieldCheck className="w-8 h-8" />
             </div>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Email Verified</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">{message}</p>
+            <h1 className="font-display text-2xl font-bold text-zinc-900 dark:text-white">Email Verified</h1>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">{message}</p>
             <Link
               to="/projects"
               className="inline-block px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition-all"
@@ -64,8 +65,8 @@ export default function VerifyEmailPage() {
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Verify Your Email</h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <h1 className="font-display text-2xl font-bold text-zinc-900 dark:text-white">Verify Your Email</h1>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                 Paste the verification token from your welcome email below.
               </p>
             </div>
@@ -90,7 +91,7 @@ export default function VerifyEmailPage() {
                 value={tokenInput}
                 onChange={(e) => setTokenInput(e.target.value)}
                 placeholder="Paste verification token..."
-                className="w-full bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-800 focus:outline-none focus:border-brand-500 font-mono"
+                className="w-full bg-zinc-50 dark:bg-obsidian-950 text-sm text-zinc-900 dark:text-zinc-100 px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 focus:outline-none focus:border-brand-500 font-mono"
               />
               <button
                 type="submit"
@@ -102,6 +103,6 @@ export default function VerifyEmailPage() {
           </div>
         )}
       </div>
-    </div>
+    </PageShell>
   );
 }

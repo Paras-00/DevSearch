@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
@@ -43,9 +44,9 @@ class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div className="min-h-[60vh] flex items-center justify-center p-6 text-center">
-          <div className="max-w-md space-y-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-xl">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Something went wrong</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-mono break-words">
+          <div className="max-w-md space-y-4 surface-elevated rounded-2xl p-8">
+            <h2 className="font-display text-xl font-bold text-zinc-900 dark:text-white">Something went wrong</h2>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono break-words">
               {this.state.error?.message || 'Unexpected rendering error'}
             </p>
             <button
@@ -53,7 +54,7 @@ class ErrorBoundary extends React.Component {
                 this.setState({ hasError: false, error: null });
                 window.location.href = '/';
               }}
-              className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold"
+              className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition-colors"
             >
               Return Home
             </button>
@@ -67,16 +68,16 @@ class ErrorBoundary extends React.Component {
 
 function NotFoundPage() {
   return (
-    <div className="min-h-[60vh] flex items-center justify-center p-6 text-center">
-      <div className="max-w-md space-y-4">
-        <p className="text-5xl font-extrabold text-brand-500 font-mono">404</p>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Page Not Found</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          The page you are looking for does not exist or has been moved.
+    <div className="min-h-[65vh] flex items-center justify-center p-6 text-center">
+      <div className="max-w-md space-y-5">
+        <p className="text-6xl font-display font-extrabold text-brand-500 font-mono tracking-tighter">404</p>
+        <h1 className="font-display text-2xl font-bold text-zinc-900 dark:text-white">Route not found</h1>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          The page you are looking for does not exist or has been relocated.
         </p>
         <Link
           to="/"
-          className="inline-block px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold"
+          className="inline-flex items-center px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition-all shadow-lg shadow-brand-500/20"
         >
           Back to Home
         </Link>
@@ -91,7 +92,7 @@ function ProtectedRoute({ children }) {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-7 h-7 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -103,100 +104,108 @@ function ProtectedRoute({ children }) {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <ToastProvider>
-        <AuthProvider>
-          <Router>
-            <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans transition-colors duration-200">
-              <Navbar />
-              <main className="flex-1">
-                <ErrorBoundary>
-                  <Routes>
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/projects" element={<ProjectsPage />} />
-                    <Route
-                      path="/projects/create"
-                      element={
-                        <ProtectedRoute>
-                          <ProjectFormPage />
-                        </ProtectedRoute>
-                      }
-                    />
-                    <Route
-                      path="/projects/:id/edit"
-                      element={
-                        <ProtectedRoute>
-                          <ProjectFormPage />
-                        </ProtectedRoute>
-                      }
-                    />
-                    <Route path="/projects/:id" element={<ProjectDetailPage />} />
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <Router>
+              <div className="relative min-h-screen flex flex-col bg-[#fafaf9] dark:bg-obsidian-950 text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-300">
+                {/* Ambient global background texture */}
+                <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+                  <div className="absolute inset-0 bg-grid-architect opacity-45 dark:opacity-100" />
+                  <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-brand-500/[0.06] dark:bg-brand-500/[0.07] blur-[120px]" />
+                </div>
 
-                    <Route path="/developers" element={<DevelopersPage />} />
-                    <Route path="/profile/:id" element={<DeveloperProfilePage />} />
-                    <Route
-                      path="/account/settings"
-                      element={
-                        <ProtectedRoute>
-                          <AccountSettingsPage />
-                        </ProtectedRoute>
-                      }
-                    />
+                <Navbar />
+                <main className="flex-1">
+                  <ErrorBoundary>
+                    <Routes>
+                      <Route path="/" element={<HomePage />} />
+                      <Route path="/projects" element={<ProjectsPage />} />
+                      <Route
+                        path="/projects/create"
+                        element={
+                          <ProtectedRoute>
+                            <ProjectFormPage />
+                          </ProtectedRoute>
+                        }
+                      />
+                      <Route
+                        path="/projects/:id/edit"
+                        element={
+                          <ProtectedRoute>
+                            <ProjectFormPage />
+                          </ProtectedRoute>
+                        }
+                      />
+                      <Route path="/projects/:id" element={<ProjectDetailPage />} />
 
-                    {/* Social & Discovery Routes */}
-                    <Route path="/search" element={<SearchPage />} />
-                    <Route path="/feed" element={<FeedPage />} />
-                    <Route
-                      path="/bookmarks"
-                      element={
-                        <ProtectedRoute>
-                          <BookmarksPage />
-                        </ProtectedRoute>
-                      }
-                    />
+                      <Route path="/developers" element={<DevelopersPage />} />
+                      <Route path="/profile/:id" element={<DeveloperProfilePage />} />
+                      <Route
+                        path="/account/settings"
+                        element={
+                          <ProtectedRoute>
+                            <AccountSettingsPage />
+                          </ProtectedRoute>
+                        }
+                      />
 
-                    {/* Collaboration, Messaging & Analytics Routes */}
-                    <Route path="/collaborations" element={<CollaborationHubPage />} />
-                    <Route
-                      path="/messages"
-                      element={
-                        <ProtectedRoute>
-                          <MessagesPage />
-                        </ProtectedRoute>
-                      }
-                    />
-                    <Route
-                      path="/notifications"
-                      element={
-                        <ProtectedRoute>
-                          <NotificationsPage />
-                        </ProtectedRoute>
-                      }
-                    />
-                    <Route
-                      path="/analytics"
-                      element={
-                        <ProtectedRoute>
-                          <AnalyticsPage />
-                        </ProtectedRoute>
-                      }
-                    />
+                      {/* Social & Discovery Routes */}
+                      <Route path="/search" element={<SearchPage />} />
+                      <Route path="/feed" element={<FeedPage />} />
+                      <Route
+                        path="/bookmarks"
+                        element={
+                          <ProtectedRoute>
+                            <BookmarksPage />
+                          </ProtectedRoute>
+                        }
+                      />
 
-                    {/* Auth Routes */}
-                    <Route path="/login" element={<LoginPage />} />
-                    <Route path="/register" element={<RegisterPage />} />
-                    <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-                    <Route path="/reset-password/:uid/:token" element={<ResetPasswordPage />} />
-                    <Route path="/verify-email" element={<VerifyEmailPage />} />
-                    <Route path="*" element={<NotFoundPage />} />
-                  </Routes>
-                </ErrorBoundary>
-              </main>
-              <Footer />
-            </div>
-          </Router>
-        </AuthProvider>
-      </ToastProvider>
-    </ThemeProvider>
+                      {/* Collaboration, Messaging & Analytics Routes */}
+                      <Route path="/collaborations" element={<CollaborationHubPage />} />
+                      <Route
+                        path="/messages"
+                        element={
+                          <ProtectedRoute>
+                            <MessagesPage />
+                          </ProtectedRoute>
+                        }
+                      />
+                      <Route
+                        path="/notifications"
+                        element={
+                          <ProtectedRoute>
+                            <NotificationsPage />
+                          </ProtectedRoute>
+                        }
+                      />
+                      <Route
+                        path="/analytics"
+                        element={
+                          <ProtectedRoute>
+                            <AnalyticsPage />
+                          </ProtectedRoute>
+                        }
+                      />
+
+                      {/* Auth Routes */}
+                      <Route path="/login" element={<LoginPage />} />
+                      <Route path="/register" element={<RegisterPage />} />
+                      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                      <Route path="/reset-password/:uid/:token" element={<ResetPasswordPage />} />
+                      <Route path="/verify-email" element={<VerifyEmailPage />} />
+                      <Route path="*" element={<NotFoundPage />} />
+                    </Routes>
+                  </ErrorBoundary>
+                </main>
+                <Footer />
+              </div>
+            </Router>
+          </AuthProvider>
+        </ToastProvider>
+      </ThemeProvider>
+    </MotionConfig>
   );
 }
