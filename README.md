@@ -1,11 +1,12 @@
-# 🚀 DevSearch 2.0 — Developer Portfolio & Collaboration Ecosystem
+# 🚀 DevSearch 2.0 — Developer Studio & Collaboration Ecosystem
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
-[![Django](https://img.shields.io/badge/Django-3.2%20LTS-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
-[![Django REST Framework](https://img.shields.io/badge/DRF-3.14%2B-red?logo=django&logoColor=white)](https://www.django-rest-framework.org/)
-[![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-5.0-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Django](https://img.shields.io/badge/Django-6.1-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![Django REST Framework](https://img.shields.io/badge/DRF-3.18%2B-red?logo=django&logoColor=white)](https://www.django-rest-framework.org/)
+[![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-Animated-0055FF?logo=framer&logoColor=white)](https://www.framer.com/motion/)
 [![OpenAPI 3.0](https://img.shields.io/badge/OpenAPI-3.0%20(Swagger%20%2F%20ReDoc)-85EA2D?logo=swagger&logoColor=black)](http://127.0.0.1:8000/api/docs/)
 [![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 
@@ -13,12 +14,11 @@
 
 ## 📌 Executive Overview
 
-**DevSearch 2.0** is an enterprise-grade full-stack developer portfolio, social networking, and real-time collaboration ecosystem. Originally conceived as Dennis Ivy's foundational Django monolithic course project, this platform has undergone an architectural transformation into a **modern headless system**:
+**DevSearch 2.0** is a full-stack developer portfolio, social networking, and real-time collaboration platform organized into a clean **`backend/` + `frontend/`** architecture:
 
-- **Backend**: A decoupled, high-performance **Django REST Framework (DRF)** API equipped with SimpleJWT token authentication, DRF Spectacular OpenAPI 3.0 documentation, role-based permissions, and cached third-party integrations.
-- **Frontend**: A **Vite + React 18 + Tailwind CSS** Single Page Application (SPA) offering dark/light theming, optimistic UI updates, responsive interactive cards, and skeleton loaders.
-- **Backward Compatibility Guarantee**: All legacy Django template views (`/`, `/projects/`, `/profiles/`) and legacy API endpoints (`/api/projects/`, `/api/projects/<pk>/vote/`) remain fully intact and operational alongside modern `/api/v1/` REST endpoints.
-- **Data Integrity**: All original database records (including user accounts for Dennis Ivy, Shuvo, Praveen, portfolio projects, and reviews) are preserved with zero data loss.
+- **Backend (`backend/`)**: A decoupled **Django + Django REST Framework (DRF)** API with SimpleJWT authentication, Django Channels / Daphne WebSockets for live messaging and notifications, DRF Spectacular OpenAPI 3.0 docs, role-based permissions, and cached GitHub API integration.
+- **Frontend (`frontend/`)**: A **Vite + React 18 + Tailwind CSS + Framer Motion** Single Page Application (SPA) featuring a cyber-studio dual theme (Space-Graphite dark mode & Cool Titanium light mode), custom duotone SVG tech icons, interactive hero telemetry/API previews, mouse-tracking spotlight cards, spring-physics modals, and shimmering skeleton loaders.
+- **Backward Compatibility**: All legacy Django template views (`/`, `/projects/`, `/profiles/`) and legacy API endpoints (`/api/projects/`, `/api/projects/<pk>/vote/`) remain operational alongside the `/api/v1/` REST endpoints.
 
 ---
 
@@ -411,40 +411,54 @@ The interactive OpenAPI 3.0 specification can be explored at:
 
 ---
 
-## 💻 Frontend SPA Architecture & Route Directory
+## 💻 Repository & Frontend SPA Architecture
 
-The modern frontend is built on **React 18** using **Vite**, **Tailwind CSS**, and **Lucide Icons**:
+The project is split cleanly at the root into **`backend/`** (Django, DRF, Channels) and **`frontend/`** (React 18, Vite, Tailwind CSS, Framer Motion):
 
 ```
-frontend/src/
-├── components/
-│   └── common/
-│       ├── Navbar.jsx          # Dynamic nav with WebSocket & unread badges
-│       ├── Footer.jsx          # Responsive system footer
-│       └── LoadingSkeleton.jsx # Skeleton placeholders
-├── context/
-│   ├── AuthContext.jsx         # SimpleJWT token management
-│   ├── ThemeContext.jsx        # Dark/light mode switcher
-│   └── ToastContext.jsx        # Global toast notification queue
-├── pages/
-│   ├── HomePage.jsx            # Hero showcase & featured sections
-│   ├── ProjectsPage.jsx        # Searchable portfolio grid with category & tag filters
-│   ├── ProjectDetailPage.jsx   # Project view with likes, bookmarks & threaded comments
-│   ├── ProjectFormPage.jsx     # Project creation & editing form
-│   ├── DevelopersPage.jsx      # Developer search directory
-│   ├── DeveloperProfilePage.jsx# Developer resume, skills, follow, message & GitHub repos
-│   ├── CollaborationHubPage.jsx# Collaboration openings, post/apply/review modals
-│   ├── MessagesPage.jsx        # Two-pane direct messaging client
-│   ├── NotificationsPage.jsx   # Activity alerts stream
-│   ├── AnalyticsPage.jsx       # Developer metrics dashboard & audit stream
-│   ├── BookmarksPage.jsx       # Saved projects collection
-│   ├── FeedPage.jsx            # Community live activity feed
-│   ├── SearchPage.jsx          # Global unified search
-│   ├── AccountSettingsPage.jsx # Profile editor & password change
-│   └── LoginPage.jsx / RegisterPage.jsx / ForgotPasswordPage.jsx / ResetPasswordPage.jsx / VerifyEmailPage.jsx
-├── services/
-│   └── api.js                  # Axios client with interceptors
-└── App.jsx                     # Router, ErrorBoundary, ProtectedRoute & 404 fallback
+DevSearch/
+├── backend/
+│   ├── api/                    # Versioned REST API v1, WebSocket consumers, serializers & tests
+│   ├── devsearch/              # Django settings, ASGI/WSGI entrypoints & SPA fallback router
+│   ├── projects/               # Portfolio projects, tags, categories, reviews & collaborations
+│   ├── users/                  # Profiles, skills, experience, education, follows & messaging
+│   ├── static/ & templates/    # Media uploads, static assets & legacy Django templates
+│   ├── manage.py
+│   └── requirements.txt
+└── frontend/
+    ├── index.html
+    ├── tailwind.config.js
+    └── src/
+        ├── components/
+        │   └── common/
+        │       ├── Navbar.jsx            # Glass nav with layoutId pills, / search & WebSocket badges
+        │       ├── Footer.jsx            # System footer with OpenAPI/ReDoc links
+        │       ├── MotionPrimitives.jsx  # BrandMark, SpotlightCard, StaggerGrid, ModalShell & ConfirmDialog
+        │       ├── TechIcons.jsx         # Custom duotone SVG icon library & machined IconBadge containers
+        │       └── LoadingSkeleton.jsx   # Shimmering skeleton placeholders
+        ├── context/
+        │   ├── AuthContext.jsx           # SimpleJWT token lifecycle & refresh
+        │   ├── ThemeContext.jsx          # Cyber-studio Dark / Light mode switcher
+        │   └── ToastContext.jsx          # Animated AnimatePresence toast queue
+        ├── pages/
+        │   ├── HomePage.jsx              # Studio hero, terminal search, live telemetry/JSON & Bento grid
+        │   ├── ProjectsPage.jsx          # Searchable portfolio grid with category & stack filters
+        │   ├── ProjectDetailPage.jsx     # Project showcase, lightbox, likes, bookmarks & threaded comments
+        │   ├── ProjectFormPage.jsx       # Project creation & editing form with Markdown preview
+        │   ├── DevelopersPage.jsx        # Developer directory with availability & sort filters
+        │   ├── DeveloperProfilePage.jsx  # Resume timeline, skills, follow, message & GitHub showcase
+        │   ├── CollaborationHubPage.jsx  # Collaboration openings, post/apply/review modals
+        │   ├── MessagesPage.jsx          # Two-pane real-time messaging inbox
+        │   ├── NotificationsPage.jsx     # Live WebSocket activity alerts stream
+        │   ├── AnalyticsPage.jsx         # Developer telemetry dashboard & activity stream
+        │   ├── BookmarksPage.jsx         # Saved projects vault
+        │   ├── FeedPage.jsx              # Following, Trending & New Releases feed
+        │   ├── SearchPage.jsx            # Global unified search across projects, devs & tags
+        │   ├── AccountSettingsPage.jsx   # Profile media, career history & security settings
+        │   └── LoginPage.jsx / RegisterPage.jsx / ForgotPasswordPage.jsx / ResetPasswordPage.jsx / VerifyEmailPage.jsx
+        ├── services/
+        │   └── api.js                    # Axios client with JWT interceptors
+        └── App.jsx                       # Router, ErrorBoundary, ProtectedRoute & 404 fallback
 ```
 
 ### Route Map
@@ -469,35 +483,32 @@ frontend/src/
 ## 🛠️ Installation & Setup Guide
 
 ### 1. Prerequisites
-- **Python 3.9+**
+- **Python 3.12+**
 - **Node.js 18+** & **npm**
 - **Git**
 
-### 2. Backend Setup (Django REST Framework)
+### 2. Backend Setup (Django + DRF + Channels)
 
 ```powershell
-# 1. Clone repository
-git clone https://github.com/divanov11/Django-Course.git
-cd Django-Course
+# 1. Create & activate virtual environment from repo root
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 
-# 2. Activate virtual environment
-.\venv\Scripts\activate
-
-# 3. Install Python dependencies
+# 2. Navigate into backend and install Python dependencies
+cd backend
 pip install -r requirements.txt
 
-# 4. Run database migrations
-python manage.py makemigrations
+# 3. Apply database migrations
 python manage.py migrate
 
-# 5. Start Django development server (Port 8000)
+# 4. Start Django development server (Port 8000)
 python manage.py runserver
 ```
 
 ### 3. Frontend Setup (React + Vite SPA)
 
 ```powershell
-# In a new terminal window:
+# In a second terminal window from repo root:
 cd frontend
 
 # Install Node dependencies
@@ -519,12 +530,11 @@ The application is now live at:
 DevSearch 2.0 comes with an automated test suite verifying authentication, profile management, projects, social interactions, GitHub caching, collaborations, messaging, and analytics.
 
 ```powershell
-# Run the automated backend test suite
-.\venv\Scripts\python.exe manage.py test api
+# Run the automated backend test suite (from repo root)
+.\.venv\Scripts\python.exe backend\manage.py test api
 
 # Run production frontend build
-cd frontend
-npm run build
+npm --prefix frontend run build
 ```
 
 ---

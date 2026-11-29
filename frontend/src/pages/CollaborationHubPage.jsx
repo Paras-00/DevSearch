@@ -27,6 +27,7 @@ import {
   ConfirmDialog,
   EmptyState,
 } from '../components/common/MotionPrimitives';
+import { IconCollab } from '../components/common/TechIcons';
 
 const ROLE_OPTIONS = [
   { value: '', label: 'All Roles' },
@@ -231,15 +232,15 @@ export default function CollaborationHubPage() {
   return (
     <PageShell className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Architectural Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-obsidian-900 border border-zinc-800 dark:border-white/10 p-8 sm:p-12 text-white shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl banner-studio beam-top p-8 sm:p-12 text-white">
         <div className="absolute inset-0 bg-dot-matrix opacity-45 pointer-events-none" />
-        <div className="absolute -top-24 right-0 w-96 h-96 rounded-full bg-brand-500/20 blur-[110px] pointer-events-none" />
-        <div className="absolute -bottom-24 left-12 w-72 h-72 rounded-full bg-cyanpulse-500/15 blur-[100px] pointer-events-none" />
+        <div className="absolute -top-24 right-0 w-96 h-96 rounded-full bg-cyan-500/20 blur-[110px] pointer-events-none" />
+        <div className="absolute -bottom-24 left-12 w-72 h-72 rounded-full bg-violet-500/20 blur-[100px] pointer-events-none" />
 
         <div className="relative z-10 max-w-2xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-mono text-brand-400 tracking-wider uppercase">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Collaboration Hub</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.08] border border-cyan-400/25 text-[11px] font-mono text-cyan-300 tracking-wider uppercase">
+            <IconCollab className="w-3.5 h-3.5" />
+            <span>SYS.TEAMS // COLLABORATION HUB</span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
             Build Together. Ship Faster.
@@ -251,7 +252,7 @@ export default function CollaborationHubPage() {
             {isAuthenticated ? (
               <button
                 onClick={() => setPostModalOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-obsidian-950 font-bold text-xs shadow-lg shadow-brand-500/20 transition-all active:scale-[0.98]"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-aurora font-bold text-xs transition-all active:scale-[0.98]"
               >
                 <Plus className="w-4 h-4" />
                 Post an Opportunity
@@ -259,7 +260,7 @@ export default function CollaborationHubPage() {
             ) : (
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-obsidian-950 font-bold text-xs shadow-lg transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-aurora font-bold text-xs transition-all"
               >
                 Sign in to Post or Apply
               </Link>

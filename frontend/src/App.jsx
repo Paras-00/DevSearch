@@ -109,11 +109,13 @@ export default function App() {
         <ToastProvider>
           <AuthProvider>
             <Router>
-              <div className="relative min-h-screen flex flex-col bg-[#fafaf9] dark:bg-obsidian-950 text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-300">
-                {/* Ambient global background texture */}
+              <div className="relative min-h-screen flex flex-col bg-[#eef2f7] dark:bg-[#06070c] text-slate-900 dark:text-slate-100 font-sans transition-colors duration-200">
+                {/* Ambient cyber-studio aurora & grid background */}
                 <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-                  <div className="absolute inset-0 bg-grid-architect opacity-45 dark:opacity-100" />
-                  <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-brand-500/[0.06] dark:bg-brand-500/[0.07] blur-[120px]" />
+                  <div className="absolute inset-0 bg-grid-architect opacity-80 dark:opacity-100" />
+                  <div className="absolute -top-44 left-1/4 w-[680px] h-[360px] rounded-full bg-cyan-500/[0.11] dark:bg-cyan-500/[0.12] blur-[130px]" />
+                  <div className="absolute -top-28 right-1/5 w-[540px] h-[320px] rounded-full bg-violet-500/[0.10] dark:bg-violet-600/[0.14] blur-[130px]" />
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[720px] h-[260px] rounded-full bg-emerald-500/[0.06] dark:bg-sky-500/[0.07] blur-[140px]" />
                 </div>
 
                 <Navbar />

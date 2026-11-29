@@ -18,6 +18,7 @@ import {
   ModalShell,
   ConfirmDialog,
 } from '../components/common/MotionPrimitives';
+import { IconBadge, IconMessages } from '../components/common/TechIcons';
 
 const getErrorMessage = (err, fallback) =>
   err?.response?.data?.error?.message || err?.response?.data?.detail || fallback;
@@ -169,17 +170,22 @@ export default function MessagesPage() {
 
   return (
     <PageShell className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-200/80 dark:border-white/[0.07]">
-        <div>
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-            WebSocket Inbox
-          </span>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white flex items-center gap-2.5 mt-0.5">
-            Developer Messaging
-          </h1>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-            Direct communication with creators, collaborators, and builders across DevSearch.
-          </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-white/[0.08]">
+        <div className="flex items-center gap-4">
+          <IconBadge tone="cyan" size="lg">
+            <IconMessages className="w-6 h-6" />
+          </IconBadge>
+          <div>
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+              SYS.COMMS // WSS INBOX
+            </span>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5 mt-0.5">
+              Developer Messaging
+            </h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Direct communication with creators, collaborators, and builders across DevSearch.
+            </p>
+          </div>
         </div>
 
         <button
@@ -187,7 +193,7 @@ export default function MessagesPage() {
             setComposeData({ recipient_id: '', recipient_name: '', subject: '', body: '' });
             setComposeModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs shadow-sm shadow-brand-500/20 transition-all self-start sm:self-auto active:scale-[0.97]"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-aurora font-semibold text-xs transition-all self-start sm:self-auto active:scale-[0.97]"
         >
           <Plus className="w-4 h-4" />
           <span>Compose Message</span>

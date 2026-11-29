@@ -13,6 +13,7 @@ import {
 import api from '../services/api';
 import { useToast } from '../context/ToastContext';
 import { PageShell, StaggerGrid, StaggerItem, EmptyState } from '../components/common/MotionPrimitives';
+import { IconBadge, IconBellTech, IconMessages, IconSparkTech } from '../components/common/TechIcons';
 
 export default function NotificationsPage() {
   const toast = useToast();
@@ -70,16 +71,16 @@ export default function NotificationsPage() {
   const getIconForType = (type) => {
     switch (type) {
       case 'message':
-        return <MessageSquare className="w-3.5 h-3.5 text-brand-500" />;
+        return <IconMessages className="w-3.5 h-3.5 text-cyan-500" />;
       case 'comment':
         return <MessageCircle className="w-3.5 h-3.5 text-emerald-500" />;
       case 'follow':
-        return <UserPlus className="w-3.5 h-3.5 text-cyanpulse-500" />;
+        return <UserPlus className="w-3.5 h-3.5 text-violet-500" />;
       case 'application':
       case 'application_status':
-        return <Sparkles className="w-3.5 h-3.5 text-amber-500" />;
+        return <IconSparkTech className="w-3.5 h-3.5 text-amber-500" />;
       default:
-        return <Bell className="w-3.5 h-3.5 text-brand-500" />;
+        return <IconBellTech className="w-3.5 h-3.5 text-cyan-500" />;
     }
   };
 
@@ -87,22 +88,27 @@ export default function NotificationsPage() {
 
   return (
     <PageShell className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div className="flex items-center justify-between gap-4 pb-5 border-b border-zinc-200/80 dark:border-white/[0.07]">
-        <div>
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-            Activity Feed
-          </span>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white flex items-center gap-2.5 mt-0.5">
-            <span>Notifications</span>
-            {unreadCount > 0 && (
-              <span className="text-xs px-2 py-0.5 rounded-md bg-brand-500 text-obsidian-950 font-mono font-bold">
-                {unreadCount} new
-              </span>
-            )}
-          </h1>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-            Real-time alerts for project engagements, comments, team applications, and messages.
-          </p>
+      <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-white/[0.08]">
+        <div className="flex items-center gap-4">
+          <IconBadge tone="violet" size="lg">
+            <IconBellTech className="w-6 h-6" />
+          </IconBadge>
+          <div>
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
+              SYS.EVENTS // ALERTS
+            </span>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5 mt-0.5">
+              <span>Notifications</span>
+              {unreadCount > 0 && (
+                <span className="text-xs px-2 py-0.5 rounded-md bg-cyan-600 text-white font-mono font-bold">
+                  {unreadCount} new
+                </span>
+              )}
+            </h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Real-time alerts for project engagements, comments, team applications, and messages.
+            </p>
+          </div>
         </div>
 
         {unreadCount > 0 && (

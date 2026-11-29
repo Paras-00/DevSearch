@@ -11,6 +11,7 @@ import {
   StaggerItem,
   EmptyState,
 } from '../components/common/MotionPrimitives';
+import { IconBadge, IconSearchTech, IconProjects, IconDevelopers } from '../components/common/TechIcons';
 
 const DEFAULT_AVATAR = '/static/images/profiles/user-default.png';
 const DEFAULT_COVER = '/static/images/default.jpg';
@@ -112,8 +113,8 @@ function TagChip({ tag }) {
 }
 
 const TABS = [
-  { key: 'projects', label: 'Projects', icon: FolderGit2 },
-  { key: 'developers', label: 'Developers', icon: Users },
+  { key: 'projects', label: 'Projects', icon: IconProjects },
+  { key: 'developers', label: 'Developers', icon: IconDevelopers },
   { key: 'tags', label: 'Tags', icon: Hash },
 ];
 
@@ -168,13 +169,18 @@ export default function SearchPage() {
   return (
     <PageShell className="min-h-[75vh] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-6">
-        <div className="space-y-1">
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-            Global Index
-          </span>
-          <h1 className="font-display text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
-            Search DevSearch
-          </h1>
+        <div className="flex items-center gap-4">
+          <IconBadge tone="cyan" size="lg">
+            <IconSearchTech className="w-6 h-6" />
+          </IconBadge>
+          <div>
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+              SYS.INDEX // GLOBAL QUERY
+            </span>
+            <h1 className="font-display text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5">
+              Search DevSearch
+            </h1>
+          </div>
         </div>
 
         <form onSubmit={handleSubmit}>
