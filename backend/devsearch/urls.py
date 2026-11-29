@@ -41,7 +41,7 @@ urlpatterns = [
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
-urlpatterns += static('/assets/', document_root=os.path.join(settings.BASE_DIR, 'frontend', 'dist', 'assets'))
+urlpatterns += static('/assets/', document_root=os.path.join(settings.BASE_DIR.parent, 'frontend', 'dist', 'assets'))
 
 
 # 1 - User submits email for reset              //PasswordResetView.as_view()           //name="reset_password"
