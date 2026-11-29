@@ -24,6 +24,14 @@ import {
   AnimatedCounter,
   EASE_OUT_EXPO,
 } from '../components/common/MotionPrimitives';
+import {
+  IconBadge,
+  IconTelemetry,
+  IconProjects,
+  IconDevelopers,
+  IconBookmarkTech,
+  IconSparkTech,
+} from '../components/common/TechIcons';
 
 export default function AnalyticsPage() {
   const { user } = useAuth();
@@ -76,23 +84,23 @@ export default function AnalyticsPage() {
   const { profile, overview, projects_breakdown, activity_stream } = data;
 
   const kpis = [
-    { label: 'Projects Published', value: overview.total_projects, icon: FolderGit2, color: 'text-cyanpulse-500 bg-cyanpulse-500/10' },
-    { label: 'Upvotes Received', value: overview.total_votes, icon: ThumbsUp, color: 'text-brand-500 bg-brand-500/10' },
-    { label: 'Avg Vote Ratio', value: overview.avg_vote_ratio, suffix: '%', icon: Sparkles, color: 'text-amber-500 bg-amber-500/10' },
-    { label: 'Heart Likes', value: overview.total_likes, icon: Heart, color: 'text-rose-500 bg-rose-500/10' },
-    { label: 'Bookmarks', value: overview.total_bookmarks, icon: Bookmark, color: 'text-emerald-500 bg-emerald-500/10' },
+    { label: 'Projects Published', value: overview.total_projects, icon: IconProjects, tone: 'cyan' },
+    { label: 'Upvotes Received', value: overview.total_votes, icon: ThumbsUp, tone: 'emerald' },
+    { label: 'Avg Vote Ratio', value: overview.avg_vote_ratio, suffix: '%', icon: IconSparkTech, tone: 'amber' },
+    { label: 'Heart Likes', value: overview.total_likes, icon: Heart, tone: 'rose' },
+    { label: 'Bookmarks', value: overview.total_bookmarks, icon: IconBookmarkTech, tone: 'violet' },
     {
       label: `Followers (${overview.following_count} following)`,
       value: overview.followers_count,
-      icon: Users,
-      color: 'text-zinc-700 dark:text-zinc-200 bg-zinc-500/10',
+      icon: IconDevelopers,
+      tone: 'cyan',
     },
   ];
 
   return (
     <PageShell className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Executive Telemetry Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-obsidian-900 border border-zinc-800 dark:border-white/10 text-white p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="relative overflow-hidden rounded-3xl banner-studio beam-top text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="absolute inset-0 bg-dot-matrix opacity-40 pointer-events-none" />
         <div className="absolute -top-24 right-10 w-72 h-72 rounded-full bg-brand-500/15 blur-[100px] pointer-events-none" />
 
@@ -188,14 +196,14 @@ export default function AnalyticsPage() {
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
           return (
-            <SpotlightCard key={kpi.label} className="p-4 rounded-2xl space-y-1.5">
-              <div className={`p-2 w-fit rounded-xl ${kpi.color}`}>
+            <SpotlightCard key={kpi.label} className="p-4 rounded-2xl space-y-2">
+              <IconBadge tone={kpi.tone} size="sm">
                 <Icon className="w-4 h-4" />
-              </div>
-              <p className="font-display text-2xl font-bold text-zinc-900 dark:text-white pt-1">
+              </IconBadge>
+              <p className="font-display text-2xl font-bold text-slate-900 dark:text-white pt-1">
                 <AnimatedCounter value={kpi.value} suffix={kpi.suffix || ''} />
               </p>
-              <p className="text-[11px] text-zinc-500">{kpi.label}</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">{kpi.label}</p>
             </SpotlightCard>
           );
         })}

@@ -6,26 +6,34 @@ export const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
 export function BrandMark({ className = 'w-9 h-9' }) {
   return (
-    <div className={`relative flex items-center justify-center rounded-xl bg-obsidian-900 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/10 shadow-sm overflow-hidden ${className}`}>
-      <div className="absolute inset-0 bg-gradient-to-br from-brand-500/25 via-transparent to-cyanpulse-500/20" />
-      <svg viewBox="0 0 24 24" fill="none" className="w-[58%] h-[58%] relative z-10" aria-hidden="true">
+    <div className={`relative flex items-center justify-center rounded-xl bg-gradient-to-br from-[#0b1224] to-[#130f2b] border border-cyan-400/35 shadow-md shadow-cyan-500/15 overflow-hidden ${className}`}>
+      <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/25 via-transparent to-violet-500/30" />
+      <svg viewBox="0 0 24 24" fill="none" className="w-[62%] h-[62%] relative z-10" aria-hidden="true">
         <path
-          d="M8 7L3.5 12L8 17"
+          d="M12 2.8L20 7.4V16.6L12 21.2L4 16.6V7.4L12 2.8Z"
+          fill="currentColor"
+          fillOpacity="0.12"
           stroke="currentColor"
-          strokeWidth="2.1"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-brand-500 dark:text-brand-400"
+          strokeWidth="1.35"
+          className="text-cyan-400/60"
         />
         <path
-          d="M16 7L20.5 12L16 17"
+          d="M9 9.2L6.2 12L9 14.8"
           stroke="currentColor"
-          strokeWidth="2.1"
+          strokeWidth="1.9"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="text-zinc-900 dark:text-white"
+          className="text-cyan-300"
         />
-        <circle cx="12" cy="12" r="2.1" className="fill-brand-500 dark:fill-brand-400" />
+        <path
+          d="M15 9.2L17.8 12L15 14.8"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="text-white"
+        />
+        <circle cx="12" cy="12" r="1.5" className="fill-violet-400" />
       </svg>
     </div>
   );
@@ -49,7 +57,7 @@ export function SpotlightCard({
   children,
   className = '',
   hoverLift = true,
-  spotlightColor = 'rgba(16, 185, 129, 0.11)',
+  spotlightColor = 'rgba(34, 211, 238, 0.12)',
   ...props
 }) {
   const cardRef = useRef(null);
@@ -260,7 +268,7 @@ export function EmptyState({ icon: Icon, title, description, action }) {
       className="text-center py-20 px-6 rounded-2xl surface-card space-y-4"
     >
       {Icon && (
-        <div className="w-12 h-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 text-brand-500 dark:text-brand-400 flex items-center justify-center mx-auto">
+        <div className="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-violet-500/15 border border-cyan-500/30 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mx-auto shadow-inner">
           <Icon className="w-6 h-6" />
         </div>
       )}

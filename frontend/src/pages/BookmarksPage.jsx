@@ -12,6 +12,7 @@ import {
   StaggerItem,
   EmptyState,
 } from '../components/common/MotionPrimitives';
+import { IconBadge, IconBookmarkTech } from '../components/common/TechIcons';
 
 const DEFAULT_IMAGE = '/static/images/default.jpg';
 const DEFAULT_AVATAR = '/static/images/profiles/user-default.png';
@@ -146,18 +147,23 @@ export default function BookmarksPage() {
   return (
     <PageShell className="min-h-[75vh] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-8">
-        <div className="pb-6 border-b border-zinc-200/80 dark:border-white/[0.07]">
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-            Saved Library
-          </span>
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mt-1">
-            Bookmarks
-          </h1>
-          <p className="text-zinc-500 dark:text-zinc-400 mt-1 text-sm">
-            {projects.length > 0
-              ? `${projects.length} saved project${projects.length !== 1 ? 's' : ''} in your reading list.`
-              : 'Projects you save for later reference.'}
-          </p>
+        <div className="pb-6 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center gap-4">
+          <IconBadge tone="amber" size="lg">
+            <IconBookmarkTech className="w-6 h-6" />
+          </IconBadge>
+          <div>
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-amber-600 dark:text-amber-400">
+              SYS.VAULT // SAVED
+            </span>
+            <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5">
+              Bookmarks
+            </h1>
+            <p className="text-slate-500 dark:text-slate-400 mt-1 text-sm">
+              {projects.length > 0
+                ? `${projects.length} saved project${projects.length !== 1 ? 's' : ''} in your reading list.`
+                : 'Projects you save for later reference.'}
+            </p>
+          </div>
         </div>
 
         {error && (

@@ -28,6 +28,7 @@ import {
   StaggerItem,
   EmptyState,
 } from '../components/common/MotionPrimitives';
+import { IconBadge, IconProjects, IconSearchTech } from '../components/common/TechIcons';
 
 export default function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -144,19 +145,24 @@ export default function ProjectsPage() {
   return (
     <PageShell className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header & Search Toolbar */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-zinc-200/80 dark:border-white/[0.07]">
-        <div>
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-            Directory
-          </span>
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mt-1">
-            Developer Projects
-          </h1>
-          <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">
-            {loading
-              ? 'Indexing open-source tools and apps…'
-              : `${filteredProjects.length} project${filteredProjects.length !== 1 ? 's' : ''} shipped by builders worldwide.`}
-          </p>
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-200/80 dark:border-white/[0.08]">
+        <div className="flex items-center gap-4">
+          <IconBadge tone="cyan" size="lg">
+            <IconProjects className="w-6 h-6" />
+          </IconBadge>
+          <div>
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+              SYS.DIRECTORY // BUILDS
+            </span>
+            <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5">
+              Developer Projects
+            </h1>
+            <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
+              {loading
+                ? 'Indexing open-source tools and apps…'
+                : `${filteredProjects.length} project${filteredProjects.length !== 1 ? 's' : ''} shipped by builders worldwide.`}
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
@@ -188,16 +194,17 @@ export default function ProjectsPage() {
             </div>
             <button
               type="submit"
-              className="px-4 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-xl shadow-sm transition-all active:scale-[0.97]"
+              className="px-4 py-2.5 btn-aurora text-xs font-semibold rounded-xl transition-all active:scale-[0.97] inline-flex items-center gap-1.5"
             >
-              Search
+              <IconSearchTech className="w-3.5 h-3.5" />
+              <span>Search</span>
             </button>
           </form>
 
           {isAuthenticated && (
             <Link
               to="/projects/create"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian-950 hover:opacity-90 text-xs font-semibold transition-all active:scale-[0.97]"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white/[0.09] text-white hover:bg-brand-600 dark:hover:bg-brand-600 border border-slate-800 dark:border-white/10 text-xs font-semibold transition-all active:scale-[0.97]"
             >
               <Plus className="w-4 h-4" />
               <span>New Project</span>
@@ -366,7 +373,7 @@ export default function ProjectsPage() {
                 </div>
 
                 {/* Bottom Actions & Voting */}
-                <div className="px-4 py-3 bg-zinc-50/80 dark:bg-obsidian-950/60 border-t border-zinc-200/70 dark:border-white/[0.06] flex items-center justify-between text-xs mt-auto">
+                <div className="px-4 py-3 surface-recessed border-x-0 border-b-0 flex items-center justify-between text-xs mt-auto">
                   <div className="flex items-center gap-1.5">
                     <motion.button
                       whileTap={{ scale: 0.92 }}

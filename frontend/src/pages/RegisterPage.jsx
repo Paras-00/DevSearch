@@ -65,8 +65,8 @@ export default function RegisterPage() {
 
   return (
     <PageShell className="min-h-[85vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md space-y-6 surface-elevated p-8 rounded-3xl relative overflow-hidden">
-        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-36 bg-brand-500/15 blur-3xl pointer-events-none" />
+      <div className="w-full max-w-md space-y-6 surface-elevated beam-top p-8 rounded-3xl relative overflow-hidden">
+        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-36 bg-cyan-500/15 blur-3xl pointer-events-none" />
 
         <div className="relative text-center space-y-2">
           <div className="flex justify-center mb-3">
@@ -171,7 +171,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-md shadow-brand-500/20 flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed mt-2 active:scale-[0.98]"
+            className="w-full py-2.5 px-4 rounded-xl btn-aurora font-semibold text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed mt-2 active:scale-[0.98]"
           >
             {loading ? (
               <span className="flex items-center gap-2">

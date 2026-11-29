@@ -4,7 +4,7 @@ import { BrandMark } from './MotionPrimitives';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-zinc-200/80 dark:border-white/[0.06] bg-white/60 dark:bg-obsidian-950/60 backdrop-blur-md py-10 mt-20 text-zinc-500 dark:text-zinc-400 text-xs transition-colors">
+    <footer className="border-t border-[#e2dcd0] dark:border-white/[0.08] bg-white/70 dark:bg-[#0b0b12]/80 backdrop-blur-md py-10 mt-20 text-zinc-600 dark:text-zinc-400 text-xs transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
