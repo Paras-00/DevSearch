@@ -4,7 +4,7 @@ from django.http import HttpResponse
 
 
 def spa_fallback(request, path=''):
-    dist_index = os.path.join(settings.BASE_DIR, 'frontend', 'dist', 'index.html')
+    dist_index = os.path.join(settings.BASE_DIR.parent, 'frontend', 'dist', 'index.html')
     if os.path.exists(dist_index):
         with open(dist_index, 'r', encoding='utf-8') as f:
             return HttpResponse(f.read(), content_type='text/html')
