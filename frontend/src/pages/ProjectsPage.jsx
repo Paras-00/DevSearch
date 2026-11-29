@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Search,
   ThumbsUp,
@@ -9,16 +10,24 @@ import {
   Tag as TagIcon,
   Filter,
   Star,
-  PlusCircle,
+  Plus,
   Layers,
   Heart,
   MessageSquare,
-  ArrowUpDown
+  ArrowUpDown,
+  X,
 } from 'lucide-react';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { ProjectSkeleton } from '../components/common/LoadingSkeleton';
+import {
+  PageShell,
+  SpotlightCard,
+  StaggerGrid,
+  StaggerItem,
+  EmptyState,
+} from '../components/common/MotionPrimitives';
 
 export default function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -130,29 +139,34 @@ export default function ProjectsPage() {
     ? projects.filter((p) => p.tags?.some((t) => t.name.toLowerCase() === selectedTag.toLowerCase()))
     : projects;
 
+  const hasFilters = Boolean(searchParams.get('search') || selectedCategory || selectedTag || selectedOrdering);
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Header & Search */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-200 dark:border-slate-800">
+    <PageShell className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      {/* Header & Search Toolbar */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-zinc-200/80 dark:border-white/[0.07]">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
+            Directory
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mt-1">
             Developer Projects
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
+          <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">
             {loading
-              ? 'Loading open-source tools and apps…'
-              : `${filteredProjects.length} project${filteredProjects.length !== 1 ? 's' : ''} built by developers worldwide.`}
+              ? 'Indexing open-source tools and apps…'
+              : `${filteredProjects.length} project${filteredProjects.length !== 1 ? 's' : ''} shipped by builders worldwide.`}
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+        <div className="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
           <div className="relative">
-            <ArrowUpDown className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+            <ArrowUpDown className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
             <select
               value={selectedOrdering}
               onChange={handleOrderingChange}
               aria-label="Sort projects"
-              className="w-full sm:w-40 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-200 pl-9 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-800 focus:outline-none focus:border-brand-500 transition-all"
+              className="w-full sm:w-44 bg-white dark:bg-obsidian-900 text-xs font-medium text-zinc-900 dark:text-zinc-200 pl-9 pr-3 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 focus:outline-none focus:border-brand-500 transition-all"
             >
               <option value="">Featured First</option>
               <option value="-vote_total">Top Rated</option>
@@ -163,18 +177,18 @@ export default function ProjectsPage() {
 
           <form onSubmit={handleSearchSubmit} className="flex gap-2 flex-1 sm:w-80">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
               <input
                 type="text"
                 placeholder="Search title, tech or owner..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-200 placeholder-slate-500 pl-10 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-800 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all"
+                className="w-full bg-white dark:bg-obsidian-900 text-xs text-zinc-900 dark:text-zinc-200 placeholder-zinc-400 pl-10 pr-3 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15 transition-all"
               />
             </div>
             <button
               type="submit"
-              className="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold rounded-xl shadow-sm transition-all"
+              className="px-4 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-xl shadow-sm transition-all active:scale-[0.97]"
             >
               Search
             </button>
@@ -183,9 +197,9 @@ export default function ProjectsPage() {
           {isAuthenticated && (
             <Link
               to="/projects/create"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian-950 hover:opacity-90 text-xs font-semibold transition-all active:scale-[0.97]"
             >
-              <PlusCircle className="w-4 h-4" />
+              <Plus className="w-4 h-4" />
               <span>New Project</span>
             </Link>
           )}
@@ -196,46 +210,46 @@ export default function ProjectsPage() {
       <div className="space-y-3">
         {categories.length > 0 && (
           <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
-            <span className="text-slate-500 flex items-center gap-1 font-semibold pr-1 whitespace-nowrap">
-              <Layers className="w-3.5 h-3.5" /> Category:
+            <span className="text-zinc-500 flex items-center gap-1.5 font-mono text-[11px] pr-1 whitespace-nowrap">
+              <Layers className="w-3.5 h-3.5 text-brand-500" /> Category:
             </span>
-            <button
-              onClick={() => handleCategoryChange('')}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-colors whitespace-nowrap ${
-                selectedCategory === ''
-                  ? 'bg-brand-600 text-white'
-                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              All Categories
-            </button>
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => handleCategoryChange(cat.slug)}
-                className={`px-3 py-1.5 rounded-lg font-medium transition-colors whitespace-nowrap ${
-                  selectedCategory === cat.slug
-                    ? 'bg-brand-600 text-white'
-                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                {cat.name}
-              </button>
-            ))}
+            {[{ id: '', slug: '', name: 'All Categories' }, ...categories].map((cat) => {
+              const active = selectedCategory === cat.slug;
+              return (
+                <button
+                  key={cat.id || 'all'}
+                  onClick={() => handleCategoryChange(cat.slug)}
+                  className={`relative px-3.5 py-1.5 rounded-xl font-semibold transition-colors whitespace-nowrap ${
+                    active
+                      ? 'text-white'
+                      : 'surface-card text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="projects-category-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-brand-600 shadow-sm shadow-brand-500/20"
+                    />
+                  )}
+                  <span className="relative z-10">{cat.name}</span>
+                </button>
+              );
+            })}
           </div>
         )}
 
         {allTags.length > 0 && (
           <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
-            <span className="text-slate-500 flex items-center gap-1 font-semibold pr-1 whitespace-nowrap">
-              <Filter className="w-3.5 h-3.5" /> Tech:
+            <span className="text-zinc-500 flex items-center gap-1.5 font-mono text-[11px] pr-1 whitespace-nowrap">
+              <Filter className="w-3.5 h-3.5 text-cyanpulse-500" /> Stack:
             </span>
             <button
               onClick={() => handleTagChange('')}
-              className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
+              className={`px-2.5 py-1 rounded-lg font-mono text-[11px] transition-colors ${
                 selectedTag === ''
-                  ? 'bg-slate-800 text-white dark:bg-slate-700'
-                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800'
+                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-obsidian-950 font-semibold'
+                  : 'surface-card text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
               All
@@ -244,10 +258,10 @@ export default function ProjectsPage() {
               <button
                 key={tag}
                 onClick={() => handleTagChange(tag)}
-                className={`px-2.5 py-1 rounded-lg font-medium transition-colors whitespace-nowrap font-mono ${
+                className={`px-2.5 py-1 rounded-lg font-mono text-[11px] transition-colors whitespace-nowrap ${
                   selectedTag.toLowerCase() === tag.toLowerCase()
-                    ? 'bg-slate-800 text-white dark:bg-slate-700'
-                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800'
+                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-obsidian-950 font-semibold'
+                    : 'surface-card text-zinc-600 dark:text-zinc-400 hover:border-brand-500/40'
                 }`}
               >
                 #{tag}
@@ -256,12 +270,13 @@ export default function ProjectsPage() {
           </div>
         )}
 
-        {(searchParams.get('search') || selectedCategory || selectedTag || selectedOrdering) && (
+        {hasFilters && (
           <div className="flex items-center gap-2 text-xs">
             <button
               onClick={() => setSearchParams({})}
-              className="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 border border-rose-500/20 font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500/15 border border-rose-500/20 font-medium transition-colors"
             >
+              <X className="w-3 h-3" />
               Clear all filters
             </button>
           </div>
@@ -271,157 +286,165 @@ export default function ProjectsPage() {
       {/* Project Cards Grid */}
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <ProjectSkeleton />
-          <ProjectSkeleton />
-          <ProjectSkeleton />
+          {[...Array(6)].map((_, i) => <ProjectSkeleton key={i} />)}
         </div>
       ) : filteredProjects.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="bg-white dark:bg-slate-900/60 hover:dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500/40 rounded-2xl overflow-hidden transition-all duration-200 flex flex-col justify-between group shadow-sm"
-            >
-              <div>
-                <Link to={`/projects/${project.id}`} className="block relative aspect-video bg-slate-950 overflow-hidden">
-                  <img
-                    src={project.featured_image || '/static/images/default.jpg'}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    onError={(e) => {
-                      e.target.src = '/static/images/default.jpg';
-                    }}
-                  />
-                  {project.is_featured && (
-                    <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded-lg bg-amber-500/95 text-slate-950 text-[10px] font-bold flex items-center gap-1 shadow-sm">
-                      <Star className="w-3 h-3 fill-slate-950" /> Featured
-                    </div>
-                  )}
-                  {project.vote_ratio > 0 && (
-                    <div className="absolute top-3 right-3 px-2 py-1 rounded-lg bg-slate-950/80 backdrop-blur border border-slate-800 text-xs font-medium text-emerald-400 flex items-center gap-1">
-                      <Star className="w-3 h-3 fill-emerald-400" />
-                      <span>{project.vote_ratio}%</span>
-                    </div>
-                  )}
-                </Link>
-
-                <div className="p-5 space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <Link
-                      to={project.owner?.id ? `/profile/${project.owner.id}` : '#'}
-                      className="flex items-center gap-2 hover:opacity-80 min-w-0"
-                    >
-                      <img
-                        src={project.owner?.profile_image || '/static/images/profiles/user-default.png'}
-                        alt={project.owner?.name || 'Owner'}
-                        className="w-6 h-6 rounded-full object-cover bg-slate-800"
-                        onError={(e) => {
-                          e.target.src = '/static/images/profiles/user-default.png';
-                        }}
-                      />
-                      <span className="text-xs text-slate-600 dark:text-slate-400 font-medium truncate">
-                        {project.owner?.name || project.owner?.username || 'Developer'}
-                      </span>
-                    </Link>
-                    {project.category && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-500 font-semibold whitespace-nowrap">
-                        {project.category.name}
-                      </span>
+            <StaggerItem key={project.id}>
+              <SpotlightCard className="rounded-2xl h-full group justify-between">
+                <div>
+                  <Link to={`/projects/${project.id}`} className="block relative aspect-video bg-obsidian-950 overflow-hidden">
+                    <img
+                      src={project.featured_image || '/static/images/default.jpg'}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                      onError={(e) => {
+                        e.target.src = '/static/images/default.jpg';
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/75 via-transparent to-transparent opacity-50 group-hover:opacity-80 transition-opacity" />
+                    {project.is_featured && (
+                      <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-amber-400/95 text-obsidian-950 text-[10px] font-bold flex items-center gap-1 shadow-sm">
+                        <Star className="w-3 h-3 fill-obsidian-950" /> Featured
+                      </div>
                     )}
-                  </div>
-
-                  <Link to={`/projects/${project.id}`}>
-                    <h3 className="font-semibold text-lg text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors line-clamp-1">
-                      {project.title}
-                    </h3>
+                    {project.vote_ratio > 0 && (
+                      <div className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-obsidian-950/85 backdrop-blur-md border border-white/10 text-[11px] font-mono font-semibold text-brand-400 flex items-center gap-1">
+                        <Star className="w-3 h-3 fill-brand-400" />
+                        <span>{project.vote_ratio}%</span>
+                      </div>
+                    )}
                   </Link>
 
-                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                    {project.description || 'No description provided for this project.'}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {project.tags?.slice(0, 4).map((tag) => (
-                      <span
-                        key={tag.id || tag.name}
-                        className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 font-mono border border-slate-200 dark:border-slate-700/50"
+                  <div className="p-5 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <Link
+                        to={project.owner?.id ? `/profile/${project.owner.id}` : '#'}
+                        className="flex items-center gap-2 hover:opacity-80 min-w-0"
                       >
-                        {tag.name}
-                      </span>
-                    ))}
+                        <img
+                          src={project.owner?.profile_image || '/static/images/profiles/user-default.png'}
+                          alt={project.owner?.name || 'Owner'}
+                          className="w-6 h-6 rounded-full object-cover ring-1 ring-zinc-200 dark:ring-white/15"
+                          onError={(e) => {
+                            e.target.src = '/static/images/profiles/user-default.png';
+                          }}
+                        />
+                        <span className="text-xs text-zinc-600 dark:text-zinc-400 font-medium truncate">
+                          {project.owner?.name || project.owner?.username || 'Developer'}
+                        </span>
+                      </Link>
+                      {project.category && (
+                        <span className="text-[10px] px-2 py-0.5 rounded-md bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 font-mono font-semibold whitespace-nowrap">
+                          {project.category.name}
+                        </span>
+                      )}
+                    </div>
+
+                    <Link to={`/projects/${project.id}`} className="block">
+                      <h3 className="font-display font-bold text-lg text-zinc-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors line-clamp-1">
+                        {project.title}
+                      </h3>
+                    </Link>
+
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">
+                      {project.description || 'No description provided for this project.'}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {project.tags?.slice(0, 4).map((tag) => (
+                        <span
+                          key={tag.id || tag.name}
+                          className="text-[10px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300 font-mono border border-zinc-200/70 dark:border-white/[0.06]"
+                        >
+                          {tag.name}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Bottom Actions & Voting */}
-              <div className="p-4 bg-slate-50 dark:bg-slate-950/40 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => handleVote(project.id, 'up')}
-                    disabled={votingId === project.id}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-500/10 hover:text-emerald-500 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors"
-                    title="Upvote"
-                  >
-                    <ThumbsUp className="w-3.5 h-3.5" />
-                    <span>Up</span>
-                  </button>
-                  <button
-                    onClick={() => handleVote(project.id, 'down')}
-                    disabled={votingId === project.id}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-rose-500/10 hover:text-rose-500 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors"
-                    title="Downvote"
-                  >
-                    <ThumbsDown className="w-3.5 h-3.5" />
-                    <span>Down</span>
-                  </button>
-                  <span className="text-slate-500 ml-1">
-                    {project.vote_total || 0} votes
-                  </span>
-                </div>
+                {/* Bottom Actions & Voting */}
+                <div className="px-4 py-3 bg-zinc-50/80 dark:bg-obsidian-950/60 border-t border-zinc-200/70 dark:border-white/[0.06] flex items-center justify-between text-xs mt-auto">
+                  <div className="flex items-center gap-1.5">
+                    <motion.button
+                      whileTap={{ scale: 0.92 }}
+                      onClick={() => handleVote(project.id, 'up')}
+                      disabled={votingId === project.id}
+                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-white/[0.04] hover:bg-brand-500/10 hover:text-brand-500 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-white/[0.08] transition-colors font-medium"
+                      title="Upvote"
+                    >
+                      <ThumbsUp className="w-3.5 h-3.5" />
+                      <span>Up</span>
+                    </motion.button>
+                    <motion.button
+                      whileTap={{ scale: 0.92 }}
+                      onClick={() => handleVote(project.id, 'down')}
+                      disabled={votingId === project.id}
+                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-white/[0.04] hover:bg-rose-500/10 hover:text-rose-500 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-white/[0.08] transition-colors font-medium"
+                      title="Downvote"
+                    >
+                      <ThumbsDown className="w-3.5 h-3.5" />
+                      <span>Down</span>
+                    </motion.button>
+                    <span className="text-[11px] font-mono text-zinc-500 ml-1">
+                      {project.vote_total || 0}
+                    </span>
+                  </div>
 
-                <div className="flex items-center gap-2 text-slate-500">
-                  <span className="flex items-center gap-1 text-[11px] text-slate-500 mr-1" title="Likes">
-                    <Heart className="w-3.5 h-3.5 text-rose-400" /> {project.likes_count || 0}
-                  </span>
-                  <span className="flex items-center gap-1 text-[11px] text-slate-500 mr-1" title="Comments">
-                    <MessageSquare className="w-3.5 h-3.5" /> {project.comments_count || 0}
-                  </span>
-                  {project.source_link && (
-                    <a
-                      href={project.source_link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="p-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
-                      title="Source Code"
-                    >
-                      <Github className="w-4 h-4" />
-                    </a>
-                  )}
-                  {project.demo_link && (
-                    <a
-                      href={project.demo_link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="p-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
-                      title="Live Demo"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  )}
+                  <div className="flex items-center gap-2 text-zinc-500">
+                    <span className="flex items-center gap-1 text-[11px] font-mono" title="Likes">
+                      <Heart className="w-3.5 h-3.5 text-rose-400" /> {project.likes_count || 0}
+                    </span>
+                    <span className="flex items-center gap-1 text-[11px] font-mono" title="Comments">
+                      <MessageSquare className="w-3.5 h-3.5" /> {project.comments_count || 0}
+                    </span>
+                    {project.source_link && (
+                      <a
+                        href={project.source_link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="p-1.5 rounded-lg hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/70 dark:hover:bg-white/[0.07] transition-colors"
+                        title="Source Code"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    {project.demo_link && (
+                      <a
+                        href={project.demo_link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="p-1.5 rounded-lg hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/70 dark:hover:bg-white/[0.07] transition-colors"
+                        title="Live Demo"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </div>
+              </SpotlightCard>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       ) : (
-        <div className="text-center py-20 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/30 space-y-3">
-          <TagIcon className="w-10 h-10 text-slate-500 mx-auto" />
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-200">No projects found</h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
-            Try adjusting your search criteria, category, or technology tags.
-          </p>
-        </div>
+        <EmptyState
+          icon={TagIcon}
+          title="No matching projects found"
+          description="Try adjusting your search keywords, category filter, or stack tags."
+          action={
+            hasFilters && (
+              <button
+                onClick={() => setSearchParams({})}
+                className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition-all"
+              >
+                Reset Filters
+              </button>
+            )
+          }
+        />
       )}
-    </div>
+    </PageShell>
   );
 }

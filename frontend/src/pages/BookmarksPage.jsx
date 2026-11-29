@@ -1,8 +1,17 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Bookmark, Trash2 } from 'lucide-react';
 import api from '../services/api';
 import { ProjectSkeleton as LoadingSkeleton } from '../components/common/LoadingSkeleton';
 import { useToast } from '../context/ToastContext';
+import {
+  PageShell,
+  SpotlightCard,
+  StaggerGrid,
+  StaggerItem,
+  EmptyState,
+} from '../components/common/MotionPrimitives';
 
 const DEFAULT_IMAGE = '/static/images/default.jpg';
 const DEFAULT_AVATAR = '/static/images/profiles/user-default.png';
@@ -33,45 +42,53 @@ function BookmarkCard({ project, onRemove }) {
   };
 
   return (
-    <div className="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:border-brand-500 transition-all duration-200 shadow-sm">
-      <Link to={`/projects/${project.id}`} className="block">
-        <div className="aspect-video bg-slate-950 overflow-hidden">
+    <SpotlightCard className="rounded-2xl h-full group relative">
+      <Link to={`/projects/${project.id}`} className="block flex-1 flex flex-col">
+        <div className="aspect-video bg-obsidian-950 overflow-hidden relative">
           <img
             src={project.featured_image || project.imageURL || DEFAULT_IMAGE}
             alt={project.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
             onError={(e) => { e.target.src = DEFAULT_IMAGE; }}
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/70 via-transparent to-transparent opacity-50 group-hover:opacity-75 transition-opacity" />
         </div>
-        <div className="p-4">
-          <h3 className="font-semibold text-slate-900 dark:text-white truncate">{project.title}</h3>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1 line-clamp-2">{project.description}</p>
-          <div className="flex items-center gap-2 mt-3">
+        <div className="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 className="font-display font-bold text-base text-zinc-900 dark:text-white truncate group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+              {project.title}
+            </h3>
+            <p className="text-zinc-500 dark:text-zinc-400 text-xs mt-1.5 line-clamp-2 leading-relaxed">
+              {project.description}
+            </p>
+          </div>
+          <div className="flex items-center gap-2 mt-4 pt-3 border-t border-zinc-200/70 dark:border-white/[0.06]">
             <img
               src={project.owner?.profile_image || project.owner?.imageURL || DEFAULT_AVATAR}
               alt={project.owner?.name}
-              className="w-6 h-6 rounded-full object-cover"
+              className="w-6 h-6 rounded-full object-cover ring-1 ring-zinc-200 dark:ring-white/15"
               onError={(e) => { e.target.src = DEFAULT_AVATAR; }}
             />
-            <span className="text-slate-500 dark:text-slate-400 text-xs">{project.owner?.name || project.owner?.username}</span>
+            <span className="text-zinc-500 dark:text-zinc-400 text-xs font-medium truncate">
+              {project.owner?.name || project.owner?.username}
+            </span>
           </div>
         </div>
       </Link>
-      <button
+      <motion.button
+        whileTap={{ scale: 0.9 }}
         onClick={handleRemove}
         disabled={removing}
         title="Remove bookmark"
-        className="absolute top-3 right-3 p-2 bg-slate-900/80 backdrop-blur-sm rounded-lg border border-slate-700 hover:border-rose-500 hover:text-rose-400 text-amber-400 transition-all duration-200"
+        className="absolute top-3 right-3 z-20 p-2 bg-obsidian-950/80 backdrop-blur-md rounded-xl border border-white/10 hover:border-rose-500/50 hover:text-rose-400 text-amber-400 transition-all"
       >
         {removing ? (
-          <div className="w-4 h-4 border-2 border-slate-400 border-t-transparent rounded-full animate-spin" />
+          <div className="w-4 h-4 border-2 border-zinc-400 border-t-transparent rounded-full animate-spin" />
         ) : (
-          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z" />
-          </svg>
+          <Bookmark className="w-4 h-4 fill-current" />
         )}
-      </button>
-    </div>
+      </motion.button>
+    </SpotlightCard>
   );
 }
 
@@ -87,7 +104,7 @@ export default function BookmarksPage() {
     try {
       const { data } = await api.get(url);
       const list = Array.isArray(data) ? data : data.results || [];
-      setProjects(prev => append ? [...prev, ...list] : list);
+      setProjects((prev) => (append ? [...prev, ...list] : list));
       setNextPage(data.next || null);
     } catch {
       setError('Failed to load bookmarks.');
@@ -102,7 +119,7 @@ export default function BookmarksPage() {
   }, [fetchBookmarks]);
 
   const handleRemove = (projectId) => {
-    setProjects(prev => prev.filter(p => p.id !== projectId));
+    setProjects((prev) => prev.filter((p) => p.id !== projectId));
     toast.info('Bookmark removed');
   };
 
@@ -115,10 +132,10 @@ export default function BookmarksPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[75vh] py-10 px-4">
+      <div className="min-h-[75vh] py-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
-          <div className="h-8 bg-slate-200 dark:bg-slate-800 rounded w-48 mb-8 animate-pulse" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="h-8 shimmer-block rounded-lg w-48 mb-8" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(6)].map((_, i) => <LoadingSkeleton key={i} />)}
           </div>
         </div>
@@ -127,48 +144,58 @@ export default function BookmarksPage() {
   }
 
   return (
-    <div className="min-h-[75vh] py-10 px-4">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Bookmarks</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-1 text-sm">Projects you've saved for later</p>
+    <PageShell className="min-h-[75vh] py-10 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto space-y-8">
+        <div className="pb-6 border-b border-zinc-200/80 dark:border-white/[0.07]">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
+            Saved Library
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mt-1">
+            Bookmarks
+          </h1>
+          <p className="text-zinc-500 dark:text-zinc-400 mt-1 text-sm">
+            {projects.length > 0
+              ? `${projects.length} saved project${projects.length !== 1 ? 's' : ''} in your reading list.`
+              : 'Projects you save for later reference.'}
+          </p>
         </div>
 
         {error && (
-          <div className="bg-rose-500/10 border border-rose-500/20 text-rose-500 rounded-xl p-4 mb-6 text-sm">
+          <div className="bg-rose-500/10 border border-rose-500/20 text-rose-500 rounded-xl p-4 text-sm">
             {error}
           </div>
         )}
 
         {!error && projects.length === 0 ? (
-          <div className="text-center py-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40">
-            <div className="text-5xl mb-4">🔖</div>
-            <p className="text-slate-800 dark:text-slate-200 text-xl font-semibold">No bookmarks yet</p>
-            <p className="text-slate-500 mt-2 text-sm">Save projects you want to revisit later</p>
-            <Link
-              to="/projects"
-              className="inline-block mt-6 px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white rounded-xl transition-colors font-semibold text-sm"
-            >
-              Browse Projects
-            </Link>
-          </div>
+          <EmptyState
+            icon={Bookmark}
+            title="No bookmarks yet"
+            description="Bookmark projects from the directory to build your personal inspiration library."
+            action={
+              <Link
+                to="/projects"
+                className="inline-flex items-center px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white rounded-xl transition-colors font-semibold text-xs"
+              >
+                Browse Projects
+              </Link>
+            }
+          />
         ) : (
           <>
-            <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
-              {projects.length} bookmarked project{projects.length !== 1 ? 's' : ''}
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {projects.map(project => (
-                <BookmarkCard key={project.id} project={project} onRemove={handleRemove} />
+            <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((project) => (
+                <StaggerItem key={project.id}>
+                  <BookmarkCard project={project} onRemove={handleRemove} />
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGrid>
 
             {nextPage && (
-              <div className="text-center mt-8">
+              <div className="text-center pt-4">
                 <button
                   onClick={loadMore}
                   disabled={loadingMore}
-                  className="px-6 py-2.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-white rounded-xl transition-colors font-medium text-sm border border-slate-300 dark:border-slate-700 disabled:opacity-50"
+                  className="px-6 py-2.5 surface-card hover:border-brand-500/40 text-zinc-900 dark:text-white rounded-xl transition-all font-semibold text-xs disabled:opacity-50"
                 >
                   {loadingMore ? 'Loading…' : 'Load more'}
                 </button>
@@ -177,6 +204,6 @@ export default function BookmarksPage() {
           </>
         )}
       </div>
-    </div>
+    </PageShell>
   );
 }

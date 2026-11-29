@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   Upload,
@@ -10,10 +11,11 @@ import {
   Star,
   Save,
   Eye,
-  Edit3
+  Edit3,
 } from 'lucide-react';
 import api from '../services/api';
 import { useToast } from '../context/ToastContext';
+import { PageShell } from '../components/common/MotionPrimitives';
 
 export default function ProjectFormPage() {
   const { id } = useParams();
@@ -24,7 +26,7 @@ export default function ProjectFormPage() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(isEditing);
   const [saving, setSaving] = useState(false);
-  const [docTab, setDocTab] = useState('write'); // write | preview
+  const [docTab, setDocTab] = useState('write');
 
   const [form, setForm] = useState({
     title: '',
@@ -133,7 +135,6 @@ export default function ProjectFormPage() {
 
       const targetProjectId = projectRes.data.id;
 
-      // Upload queued screenshots if any
       if (newScreenshotFiles.length > 0) {
         const scFd = new FormData();
         newScreenshotFiles.forEach((file) => scFd.append('images', file));
@@ -153,41 +154,36 @@ export default function ProjectFormPage() {
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-12 animate-pulse space-y-6">
-        <div className="h-10 w-64 bg-slate-800 rounded-xl" />
-        <div className="h-96 bg-slate-800/60 rounded-3xl" />
+      <div className="max-w-4xl mx-auto px-4 py-12 space-y-6">
+        <div className="h-10 w-64 shimmer-block rounded-xl" />
+        <div className="h-96 shimmer-block rounded-2xl" />
       </div>
     );
   }
 
   const inputCls =
-    'w-full bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-800 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500';
+    'w-full bg-zinc-50 dark:bg-obsidian-950 text-sm text-zinc-900 dark:text-zinc-100 px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15 transition-all';
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <Link
-            to={isEditing ? `/projects/${id}` : '/projects'}
-            className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-brand-500 font-medium mb-2"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back</span>
-          </Link>
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            {isEditing ? 'Edit Portfolio Project' : 'Publish New Project'}
-          </h1>
-        </div>
+    <PageShell className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div>
+        <Link
+          to={isEditing ? `/projects/${id}` : '/projects'}
+          className="inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-brand-500 font-semibold mb-2 transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back</span>
+        </Link>
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
+          {isEditing ? 'Edit Portfolio Project' : 'Publish New Project'}
+        </h1>
       </div>
 
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm"
-      >
+      <form onSubmit={handleSubmit} className="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
         {/* Title & Category */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2 space-y-1.5">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Project Title *</label>
+            <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Project Title *</label>
             <input
               type="text"
               required
@@ -198,7 +194,7 @@ export default function ProjectFormPage() {
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Category</label>
+            <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Category</label>
             <select
               value={form.category_id}
               onChange={(e) => setForm({ ...form, category_id: e.target.value })}
@@ -216,17 +212,17 @@ export default function ProjectFormPage() {
 
         {/* Cover Image */}
         <div className="space-y-2">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Cover Thumbnail</label>
+          <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Cover Thumbnail</label>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div className="w-full sm:w-56 aspect-video rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden flex items-center justify-center">
+            <div className="w-full sm:w-56 aspect-video rounded-xl bg-obsidian-950 border border-zinc-200 dark:border-white/10 overflow-hidden flex items-center justify-center">
               {featuredPreview ? (
                 <img src={featuredPreview} alt="Cover" className="w-full h-full object-cover" />
               ) : (
-                <ImageIcon className="w-8 h-8 text-slate-600" />
+                <ImageIcon className="w-8 h-8 text-zinc-600" />
               )}
             </div>
-            <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
-              <Upload className="w-4 h-4" />
+            <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-white/[0.06] hover:bg-zinc-200 dark:hover:bg-white/[0.1] text-xs font-semibold text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors">
+              <Upload className="w-4 h-4 text-brand-500" />
               <span>Upload Cover Image</span>
               <input
                 type="file"
@@ -246,7 +242,7 @@ export default function ProjectFormPage() {
 
         {/* Description */}
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Overview Description</label>
+          <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Overview Description</label>
           <textarea
             rows={3}
             placeholder="Briefly summarize what this project solves and its key highlights..."
@@ -259,28 +255,38 @@ export default function ProjectFormPage() {
         {/* Documentation with Write/Preview Tabs */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-              Technical Documentation & Architecture Notes
+            <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              Technical Documentation &amp; Architecture Notes
             </label>
-            <div className="flex gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg text-xs">
-              <button
-                type="button"
-                onClick={() => setDocTab('write')}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-md font-medium ${
-                  docTab === 'write' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500'
-                }`}
-              >
-                <Edit3 className="w-3 h-3" /> Write
-              </button>
-              <button
-                type="button"
-                onClick={() => setDocTab('preview')}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-md font-medium ${
-                  docTab === 'preview' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500'
-                }`}
-              >
-                <Eye className="w-3 h-3" /> Preview
-              </button>
+            <div className="flex gap-1 bg-zinc-100 dark:bg-white/[0.04] p-1 rounded-xl border border-zinc-200/70 dark:border-white/[0.06] text-xs">
+              {[
+                { id: 'write', label: 'Write', icon: Edit3 },
+                { id: 'preview', label: 'Preview', icon: Eye },
+              ].map((t) => {
+                const Icon = t.icon;
+                const active = docTab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setDocTab(t.id)}
+                    className={`relative flex items-center gap-1 px-3 py-1 rounded-lg font-medium transition-colors ${
+                      active ? 'text-zinc-900 dark:text-white' : 'text-zinc-500'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="doc-tab-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-lg bg-white dark:bg-obsidian-800 shadow-sm border border-zinc-200/70 dark:border-white/10"
+                      />
+                    )}
+                    <span className="relative z-10 flex items-center gap-1">
+                      <Icon className="w-3 h-3" /> {t.label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -293,7 +299,7 @@ export default function ProjectFormPage() {
               className={`${inputCls} font-mono text-xs`}
             />
           ) : (
-            <div className="p-4 min-h-[140px] rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap leading-relaxed">
+            <div className="p-4 min-h-[140px] rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-sm text-zinc-700 dark:text-zinc-300 whitespace-pre-wrap leading-relaxed font-mono">
               {form.documentation || 'Nothing to preview yet.'}
             </div>
           )}
@@ -302,7 +308,7 @@ export default function ProjectFormPage() {
         {/* Links */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">GitHub Repository URL</label>
+            <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">GitHub Repository URL</label>
             <input
               type="url"
               placeholder="https://github.com/username/repo"
@@ -312,7 +318,7 @@ export default function ProjectFormPage() {
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Live Deployment URL</label>
+            <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Live Deployment URL</label>
             <input
               type="url"
               placeholder="https://myapp.vercel.app"
@@ -323,9 +329,9 @@ export default function ProjectFormPage() {
           </div>
         </div>
 
-        {/* Technologies / Tags */}
+        {/* Tags */}
         <div className="space-y-2">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Technologies Used</label>
+          <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Technologies Used</label>
           <div className="flex flex-wrap gap-2 mb-2">
             {tags.map((tag) => (
               <span
@@ -336,7 +342,7 @@ export default function ProjectFormPage() {
                 <button
                   type="button"
                   onClick={() => setTags(tags.filter((t) => t !== tag))}
-                  className="hover:text-rose-500"
+                  className="hover:text-rose-500 transition-colors"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -355,21 +361,21 @@ export default function ProjectFormPage() {
             <button
               type="button"
               onClick={handleAddTag}
-              className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
+              className="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-white/[0.06] text-xs font-semibold text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 hover:border-brand-500/40"
             >
               Add
             </button>
           </div>
         </div>
 
-        {/* Project Screenshots Gallery Uploader */}
-        <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+        {/* Screenshots */}
+        <div className="space-y-3 pt-4 border-t border-zinc-200/80 dark:border-white/[0.07]">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
               Additional Project Screenshots
             </label>
-            <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
-              <Plus className="w-3.5 h-3.5" />
+            <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-white/[0.06] hover:bg-zinc-200 dark:hover:bg-white/[0.1] text-xs font-semibold text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10">
+              <Plus className="w-3.5 h-3.5 text-brand-500" />
               <span>Add Screenshots</span>
               <input
                 type="file"
@@ -389,7 +395,7 @@ export default function ProjectFormPage() {
           {(existingScreenshots.length > 0 || newScreenshotFiles.length > 0) && (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {existingScreenshots.map((sc) => (
-                <div key={sc.id} className="relative group aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+                <div key={sc.id} className="relative group aspect-video rounded-xl overflow-hidden border border-zinc-200 dark:border-white/10">
                   <img src={sc.image} alt="Screenshot" className="w-full h-full object-cover" />
                   <button
                     type="button"
@@ -406,7 +412,7 @@ export default function ProjectFormPage() {
                   <button
                     type="button"
                     onClick={() => setNewScreenshotFiles((prev) => prev.filter((_, i) => i !== idx))}
-                    className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-slate-900/90 text-white"
+                    className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-obsidian-950/90 text-white"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -424,30 +430,30 @@ export default function ProjectFormPage() {
             onChange={(e) => setForm({ ...form, is_featured: e.target.checked })}
             className="w-4 h-4 rounded text-brand-600 focus:ring-brand-500"
           />
-          <span className="text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+          <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
             <Star className="w-3.5 h-3.5 text-amber-500" />
             Mark as a Featured Project on my portfolio
           </span>
         </label>
 
         {/* Submit */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-200/80 dark:border-white/[0.07]">
           <Link
             to="/projects"
-            className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="px-4 py-2.5 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/[0.05]"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-sm transition-all disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-sm transition-all disabled:opacity-50 active:scale-[0.98]"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? 'Saving...' : isEditing ? 'Update Project' : 'Publish Project'}</span>
           </button>
         </div>
       </form>
-    </div>
+    </PageShell>
   );
 }
